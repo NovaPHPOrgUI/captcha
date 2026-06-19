@@ -64,7 +64,7 @@ class Captcha extends HTMLElement {
             }
         </style>
         <mdui-dialog id="captchaPanel" class="captchaPanel">
-            <mdui-top-app-bar slot="header" class="ml-4 mr-4 mt-2">
+            <mdui-top-app-bar slot="header" style="margin: 0.5rem 1rem 0 1rem;">
                 <mdui-top-app-bar-title>请输入验证码</mdui-top-app-bar-title>
                 <mdui-button-icon icon="close" id="closeDialog"></mdui-button-icon>
             </mdui-top-app-bar>
