@@ -39,7 +39,7 @@ class Captcha extends HTMLElement {
                 overflow-x: hidden;
                 scrollbar-width: thin;
                 scrollbar-color: rgba(var(--mdui-color-on-background) / 0.5) rgba(var(--mdui-color-background) / 0.5);
-                padding: var(--nova-padding);
+                padding: var(--nova-padding, 1rem);
                 margin-top: 3rem!important;
             }
             .captcha-container {
@@ -71,7 +71,7 @@ class Captcha extends HTMLElement {
             </mdui-top-app-bar>
             <div class="captcha-container">
                 <div class="input-group">
-                    <mdui-search-input id="captchaInput" name="captcha" label="验证码" required></mdui-search-input>
+                    <mdui-search-input id="captchaInput" name="captcha" label="验证码" hide-label required></mdui-search-input>
                     <img id="captchaImage" class="captcha-image" alt="验证码" />
                 </div>
             </div>
