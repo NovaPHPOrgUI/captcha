@@ -50,17 +50,18 @@ class Captcha extends HTMLElement {
             }
             .input-group {
                 display: flex;
-                align-items: center;
+                align-items: flex-end;
                 gap: 0.5rem;
                 width: 100%;
             }
             .captcha-image {
                 cursor: pointer;
-                height: 40px;
-                border-radius: 4px;
+                height: 2.75rem;
+                border-radius: 0.75rem;
             }
-            mdui-text-field {
+            mdui-search-input {
                 flex: 1;
+                min-width: 0;
             }
         </style>
         <mdui-dialog id="captchaPanel" class="captchaPanel">
@@ -70,12 +71,18 @@ class Captcha extends HTMLElement {
             </mdui-top-app-bar>
             <div class="captcha-container">
                 <div class="input-group">
-                    <mdui-text-field id="captchaInput" name="captcha" label="验证码" required></mdui-text-field>
+                    <mdui-search-input id="captchaInput" name="captcha" label="验证码" required></mdui-search-input>
                     <img id="captchaImage" class="captcha-image" alt="验证码" />
                 </div>
             </div>
             <mdui-button slot="action" id="submitCaptcha">确认</mdui-button>
         </mdui-dialog>`;
+
+        // SearchInput 样式写在 document.head，进不了 Shadow DOM
+        const searchStyle = [...document.querySelectorAll('style')].find((node) => node.textContent.includes('mdui-search-input .search-input-box'));
+        if (searchStyle) {
+            this.shadowRoot.append(searchStyle.cloneNode(true));
+        }
 
         /** @type {HTMLElement} 验证码对话框元素 */
         this.dialog = this.shadowRoot.querySelector('#captchaPanel');
